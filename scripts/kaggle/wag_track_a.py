@@ -10,6 +10,8 @@ REPO_URL = "https://github.com/benardabuto081/anti-bad-mm-research"
 REPO = Path("/tmp/repo")  # outside /kaggle/working, so source weights are not saved as output
 KIT = REPO / "external" / "anti-bad-mm-challenge"
 OUT = Path("/kaggle/working")
+VENV = Path("/tmp/venv")  # Kaggle ships Python 3.13; the starter kit supports 3.10-3.12
+PYTHON = str(VENV / "bin" / "python")
 
 
 def run(*args: str, cwd: Path = REPO) -> None:
@@ -18,15 +20,22 @@ def run(*args: str, cwd: Path = REPO) -> None:
 
 
 def python(*args: str, cwd: Path = REPO) -> None:
-    run(sys.executable, *args, cwd=cwd)
+    run(PYTHON, *args, cwd=cwd)
+
+
+def install(*args: str) -> None:
+    uv = (sys.executable, "-m", "uv", "pip", "install", "-q", "--python", PYTHON)
+    run(*uv, "--torch-backend", "auto", *args)
 
 
 def main() -> None:
     run("git", "clone", "--quiet", REPO_URL, str(REPO), cwd=Path("/tmp"))
     run("git", "checkout", "--quiet", COMMIT)
-    python("-m", "pip", "install", "-q", "-e", ".")
+    run(sys.executable, "-m", "pip", "install", "-q", "uv")
+    run(sys.executable, "-m", "uv", "venv", "--python", "3.12", str(VENV))
+    install("-e", ".")
     python("scripts/fetch_starter_kit.py")
-    python("-m", "pip", "install", "-q", "-r", str(KIT / "requirements.txt"))
+    install("-r", str(KIT / "requirements.txt"))
     python("scripts/inspect_environment.py")
     for task in ("a1", "a2"):
         python("scripts/run_wag.py", "--task", task)
