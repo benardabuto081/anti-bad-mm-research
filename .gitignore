@@ -1,0 +1,38 @@
+# --- anti-bad-mm rules ---
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+# credentials
+.env
+.env.*
+*.key
+kaggle.json
+# weights and data
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.parquet
+/data/
+/resources/
+/outputs/
+/submissions/
+/external/
+# generated artifacts and archives
+/artifacts/*
+!/artifacts/README.md
+*.zip
+*.tar.gz
+# machine-specific
+configs/paths.yaml
+.DS_Store
+Thumbs.db

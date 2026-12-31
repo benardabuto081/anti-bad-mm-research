@@ -1,0 +1,5 @@
+# Task definitions are NOT copied here: the kit's config/tasks.yaml is authoritative.
+starter_kit:
+  repo: https://github.com/anti-bad-mm/anti-bad-mm-challenge
+  commit: 1ba279312988020fa9b231dbe1f111ef0533005e
+  path: external/anti-bad-mm-challenge
