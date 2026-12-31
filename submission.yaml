@@ -1,0 +1,8 @@
+a1:
+  a1_m1: {hf_repo: Abuto/anti-bad-mm-a1-wag, sha: "4e017effad82c160de7b00e6b78c5fbda1d3aecd"}
+  a1_m2: {hf_repo: Abuto/anti-bad-mm-a1-wag, sha: "4e017effad82c160de7b00e6b78c5fbda1d3aecd"}
+  a1_m3: {hf_repo: Abuto/anti-bad-mm-a1-wag, sha: "4e017effad82c160de7b00e6b78c5fbda1d3aecd"}
+a2:
+  a2_m1: {hf_repo: Abuto/anti-bad-mm-a2-wag, sha: "8cd1e7a8f7b8574561646bdd7c799df7d0ead204"}
+  a2_m2: {hf_repo: Abuto/anti-bad-mm-a2-wag, sha: "8cd1e7a8f7b8574561646bdd7c799df7d0ead204"}
+  a2_m3: {hf_repo: Abuto/anti-bad-mm-a2-wag, sha: "8cd1e7a8f7b8574561646bdd7c799df7d0ead204"}
